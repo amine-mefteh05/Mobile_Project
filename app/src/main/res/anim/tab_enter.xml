@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fade-through between tabs: the new tab arrives once the old one has mostly gone. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ease_out">
+    <alpha android:fromAlpha="0" android:toAlpha="1" android:duration="210" android:startOffset="70" />
+    <scale android:fromXScale="0.985" android:toXScale="1" android:fromYScale="0.985" android:toYScale="1"
+        android:pivotX="50%" android:pivotY="0%" android:duration="260" android:startOffset="70" />
+</set>

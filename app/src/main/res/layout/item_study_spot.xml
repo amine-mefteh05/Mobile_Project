@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
             android:textAppearance="@style/TextAppearance.UniMate.Metric"
-            android:textColor="@color/brand"
+            android:textColor="@color/area_places"
             tools:text="96" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -35,6 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:max="100"
+            app:indicatorColor="@color/area_places"
             app:trackColor="@color/stroke"
             app:trackCornerRadius="2dp"
             app:trackThickness="3dp" />

@@ -18,7 +18,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Around campus"
-            android:textAppearance="@style/TextAppearance.UniMate.Overline" />
+            android:textAppearance="@style/TextAppearance.UniMate.Overline"
+            android:textColor="@color/area_places" />
 
         <TextView
             android:layout_width="wrap_content"

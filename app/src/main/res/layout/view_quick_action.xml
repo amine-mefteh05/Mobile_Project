@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shortcut: tinted round glyph + label, no tile. Icon and label are bound from code. -->
+<!-- Shortcut: tinted rounded tile + label. Icon, label and tint are bound from code (HomeFragment). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="0dp"
@@ -10,15 +10,17 @@
     android:focusable="true"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:paddingVertical="6dp">
+    android:paddingVertical="6dp"
+    android:stateListAnimator="@animator/press_scale">
 
     <ImageView
         android:id="@+id/quickIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/bg_circle"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_icon_tile"
+        android:backgroundTint="@color/brand_soft"
         android:importantForAccessibility="no"
-        android:padding="13dp"
+        android:padding="16dp"
         android:src="@drawable/ic_add"
         app:tint="@color/on_brand_soft" />
 

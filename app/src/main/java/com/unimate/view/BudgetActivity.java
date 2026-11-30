@@ -149,8 +149,8 @@ public class BudgetActivity extends AppCompatActivity {
         int count = expenses == null ? 0 : expenses.size();
         textExpenseCount.setText(count == 0 ? "" : UiKit.plural(count, "item") + " this week");
         if (count == 0) {
-            UiKit.bindEmptyState(emptyExpenses, R.drawable.ic_budget, "No expenses yet",
-                    "Track what you spend this week to stay within your limit.");
+            UiKit.bindEmptyState(emptyExpenses, R.drawable.ic_budget, "No expenses this week",
+                    "Add what you spend on food, transport or study and the total updates here.");
             emptyExpenses.setVisibility(View.VISIBLE);
             recyclerViewExpenses.setVisibility(View.GONE);
         } else {

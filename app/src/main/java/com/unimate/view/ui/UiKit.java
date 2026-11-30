@@ -206,6 +206,12 @@ public final class UiKit {
                 ColorUtils.setAlphaComponent(ContextCompat.getColor(context, res), 0x24));
     }
 
+    /** A stronger wash for larger tiles (shortcut icons), so the hue still reads on paper. */
+    public static ColorStateList tileTint(Context context, @ColorRes int res) {
+        return ColorStateList.valueOf(
+                ColorUtils.setAlphaComponent(ContextCompat.getColor(context, res), 0x3A));
+    }
+
     /** Applies a hue to a small tag: soft background, full-strength text. */
     public static void styleTag(TextView tag, @ColorRes int hue) {
         Context c = tag.getContext();
@@ -287,12 +293,14 @@ public final class UiKit {
         }
     }
 
-    /** "Due today", "Due tomorrow", "Due in 4 days", "Overdue by 2 days", "Due 3 Dec". */
+    /** "Due today", "Due tomorrow", "Due in 4 days", "Due 2 days ago", "Due 3 Dec". */
     public static String relativeDue(String isoDate) {
         LocalDate date = parse(isoDate);
         if (date == null) return "No deadline";
         long days = ChronoUnit.DAYS.between(LocalDate.now(), date);
-        if (days < 0) return "Overdue by " + plural(-days, "day");
+        // Neutral wording: say when it was due, not that the student failed.
+        if (days == -1) return "Due yesterday";
+        if (days < 0) return "Due " + plural(-days, "day") + " ago";
         if (days == 0) return "Due today";
         if (days == 1) return "Due tomorrow";
         if (days < 7) return "Due in " + plural(days, "day");

@@ -17,6 +17,8 @@
         <item name="colorOnSecondaryContainer">@color/on_brand_soft</item>
         <item name="colorTertiary">@color/brand_mid</item>
         <item name="colorError">@color/danger</item>
+        <!-- Snackbar actions sit on the inverse surface: use the marigold accent, not default purple. -->
+        <item name="colorPrimaryInverse">@color/spark</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="colorOnBackground">@color/text_primary</item>
         <item name="colorSurface">@color/surface</item>
@@ -43,6 +45,9 @@
         <!-- Flat design: surfaces separate by stroke, not by brand-tinted tonal elevation -->
         <item name="elevationOverlayEnabled">false</item>
 
+        <!-- Motion: screens push in horizontally (see res/anim/screen_*) -->
+        <item name="android:windowAnimationStyle">@style/Animation.UniMate.Push</item>
+
         <!-- Shapes -->
         <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.UniMate.Small</item>
         <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.UniMate.Medium</item>
@@ -67,15 +72,38 @@
 
     <style name="Theme.UniMate" parent="Base.Theme.UniMate" />
 
+    <!-- Forms (closed with an X) rise like a sheet instead of pushing sideways. -->
+    <style name="Theme.UniMate.Modal" parent="Theme.UniMate">
+        <item name="android:windowAnimationStyle">@style/Animation.UniMate.Modal</item>
+    </style>
+
+    <!-- ============================== Motion ============================== -->
+    <style name="Animation.UniMate.Push" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_push_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_push_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_pop_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_pop_exit</item>
+    </style>
+    <style name="Animation.UniMate.Modal" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/modal_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/modal_exit</item>
+    </style>
+
     <!-- ============================== Shapes ============================== -->
     <style name="ShapeAppearance.UniMate.Small" parent="ShapeAppearance.Material3.Corner.Small">
-        <item name="cornerSize">6dp</item>
+        <item name="cornerSize">8dp</item>
     </style>
     <style name="ShapeAppearance.UniMate.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
-        <item name="cornerSize">8dp</item>
+        <item name="cornerSize">10dp</item>
     </style>
     <style name="ShapeAppearance.UniMate.Large" parent="ShapeAppearance.Material3.Corner.Large">
         <item name="cornerSize">14dp</item>
+    </style>
+    <style name="ShapeAppearance.UniMate.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
     <style name="ShapeAppearance.UniMate.Button" parent="">
         <item name="cornerFamily">rounded</item>
@@ -83,8 +111,8 @@
     </style>
     <style name="ShapeAppearance.UniMate.Sheet" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">24dp</item>
-        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
@@ -92,11 +120,21 @@
     <!-- ============================ Typography ============================ -->
     <!-- Display + metrics use a serif: the one editorial voice in an otherwise quiet sans UI. -->
     <style name="TextAppearance.UniMate.Display" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textSize">30sp</item>
+        <item name="android:textSize">32sp</item>
         <item name="android:fontFamily">serif</item>
         <item name="fontFamily">serif</item>
-        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:lineSpacingMultiplier">1.05</item>
         <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <!-- Hero line inside the inked "Right now" card. -->
+    <style name="TextAppearance.UniMate.HeroTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+        <item name="android:textColor">@color/on_hero</item>
     </style>
     <style name="TextAppearance.UniMate.Title" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textSize">20sp</item>
@@ -167,6 +205,7 @@
 
     <!-- ============================ Components ============================ -->
     <style name="Widget.UniMate.Button" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="android:minHeight">50dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
@@ -181,7 +220,15 @@
         <item name="android:textAppearance">@style/TextAppearance.UniMate.Button</item>
         <item name="shapeAppearance">@style/ShapeAppearance.UniMate.Button</item>
     </style>
+    <!-- Energetic CTA: marigold fill, ink text. Used on the inked hero card. -->
+    <style name="Widget.UniMate.Button.Spark" parent="Widget.UniMate.Button">
+        <item name="backgroundTint">@color/spark</item>
+        <item name="android:textColor">@color/on_spark</item>
+        <item name="iconTint">@color/on_spark</item>
+        <item name="rippleColor">@color/spark_strong</item>
+    </style>
     <style name="Widget.UniMate.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="android:minHeight">50dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
@@ -194,6 +241,7 @@
         <item name="shapeAppearance">@style/ShapeAppearance.UniMate.Button</item>
     </style>
     <style name="Widget.UniMate.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="android:minHeight">50dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
@@ -231,7 +279,7 @@
         <item name="android:paddingEnd">8dp</item>
         <item name="backgroundTint">@color/segment_bg</item>
         <item name="android:textColor">@color/segment_text</item>
-        <item name="strokeColor">@color/stroke</item>
+        <item name="strokeColor">@color/segment_stroke</item>
         <item name="android:textAppearance">@style/TextAppearance.UniMate.Label</item>
         <item name="android:textSize">13sp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.UniMate.Medium</item>
@@ -243,11 +291,20 @@
         <item name="strokeWidth">1dp</item>
         <item name="cardCornerRadius">12dp</item>
         <item name="cardElevation">0dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
     <!-- Card used for assistant / AI moments -->
     <style name="Widget.UniMate.Card.Assistant" parent="Widget.UniMate.Card">
         <item name="cardBackgroundColor">@color/ai_surface</item>
+        <item name="strokeColor">@color/ai_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <!-- The single inked card on Home. -->
+    <style name="Widget.UniMate.Card.Hero" parent="Widget.UniMate.Card">
+        <item name="cardBackgroundColor">@color/hero_bg</item>
         <item name="strokeWidth">0dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="rippleColor">@color/hero_stroke</item>
     </style>
 
     <style name="Widget.UniMate.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
@@ -301,9 +358,12 @@
         <item name="android:textColor">@color/chip_text</item>
         <item name="android:textAppearance">@style/TextAppearance.UniMate.Label</item>
         <item name="android:textSize">13sp</item>
-        <item name="checkedIconVisible">false</item>
-        <item name="chipMinHeight">34dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.UniMate.Medium</item>
+        <!-- A check mark, so selection is never signalled by colour alone. -->
+        <item name="checkedIconVisible">true</item>
+        <item name="checkedIcon">@drawable/ic_check</item>
+        <item name="checkedIconTint">@color/spark_strong</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.UniMate.Pill</item>
         <item name="ensureMinTouchTargetSize">false</item>
     </style>
 
@@ -320,7 +380,7 @@
         <item name="android:background">@color/surface</item>
         <item name="backgroundTint">@color/surface</item>
         <item name="elevation">0dp</item>
-        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemIconTint">@color/nav_icon</item>
         <item name="itemTextColor">@color/nav_item</item>
         <item name="itemTextAppearanceActive">@style/TextAppearance.UniMate.Label</item>
         <item name="itemTextAppearanceInactive">@style/TextAppearance.UniMate.Label</item>
@@ -328,7 +388,7 @@
         <item name="labelVisibilityMode">labeled</item>
     </style>
     <style name="Widget.UniMate.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/accent</item>
+        <item name="android:color">@color/spark</item>
     </style>
 
     <style name="Widget.UniMate.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
@@ -338,7 +398,7 @@
         <item name="rippleColor">@color/brand_pressed</item>
         <item name="android:textAppearance">@style/TextAppearance.UniMate.Button</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.UniMate.Large</item>
-        <item name="elevation">2dp</item>
+        <item name="elevation">3dp</item>
     </style>
 
     <style name="Widget.UniMate.Slider" parent="Widget.Material3.Slider">

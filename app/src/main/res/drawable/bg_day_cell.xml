@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- Week-strip day. Selection cross-fades instead of snapping. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="160"
+    android:exitFadeDuration="120">
     <item android:state_selected="true">
         <shape android:shape="rectangle">
             <solid android:color="@color/brand_fill" />

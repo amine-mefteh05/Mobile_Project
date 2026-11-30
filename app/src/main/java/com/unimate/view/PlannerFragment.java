@@ -22,6 +22,7 @@ import com.unimate.R;
 import com.unimate.adapter.EventAdapter;
 import com.unimate.controller.PlannerController;
 import com.unimate.model.Event;
+import com.unimate.view.ui.Motion;
 import com.unimate.view.ui.UiKit;
 
 import java.time.LocalDate;
@@ -43,6 +44,8 @@ public class PlannerFragment extends Fragment {
     private final List<View> dayCells = new ArrayList<>();
     private PlannerController plannerController;
     private LocalDate selectedDate;
+    /** Rows cascade in on the first visit per app session only. */
+    private static boolean listEntered = false;
 
     @Nullable
     @Override
@@ -77,6 +80,7 @@ public class PlannerFragment extends Fragment {
 
         recyclerViewAgenda.setLayoutManager(new LinearLayoutManager(requireContext()));
         UiKit.addDividers(recyclerViewAgenda);
+        Motion.tuneList(recyclerViewAgenda);
         // Shrink the FAB to an icon while scrolling, expand it again at rest.
         recyclerViewAgenda.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -104,9 +108,15 @@ public class PlannerFragment extends Fragment {
             cell.setTag(date);
             cell.setContentDescription(date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())));
             cell.setOnClickListener(v -> {
+                if (date.equals(selectedDate)) return;
+                // Later days arrive from the right, earlier days from the left.
+                int direction = date.isAfter(selectedDate) ? 1 : -1;
                 selectedDate = date;
                 updateDaySelection();
                 loadAgendaForSelectedDate();
+                Motion.slideInFrom(recyclerViewAgenda.getVisibility() == View.VISIBLE
+                        ? recyclerViewAgenda : emptyPlanner, direction);
+                Motion.slideInFrom(textSelectedDay, direction);
             });
             weekStrip.addView(cell);
             dayCells.add(cell);
@@ -118,9 +128,6 @@ public class PlannerFragment extends Fragment {
         for (View cell : dayCells) {
             boolean selected = selectedDate.equals(cell.getTag());
             cell.setSelected(selected);
-            // The today dot would vanish on the brand fill; tint it to match.
-            cell.findViewById(R.id.viewTodayDot).setBackgroundTintList(
-                    UiKit.colorList(requireContext(), selected ? R.color.on_brand : R.color.brand));
         }
     }
 
@@ -152,8 +159,9 @@ public class PlannerFragment extends Fragment {
 
         if (count == 0) {
             UiKit.bindEmptyState(emptyPlanner, R.drawable.ic_event,
-                    selectedDate.equals(today) ? "Nothing scheduled today" : "Nothing scheduled",
-                    "Tap Event to add a class, exam or study block.");
+                    selectedDate.equals(today) ? "Nothing on today"
+                            : "Nothing on " + selectedDate.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()),
+                    "Add a class, an exam or a study block with + Event.");
             emptyPlanner.setVisibility(View.VISIBLE);
             recyclerViewAgenda.setVisibility(View.GONE);
             return;
@@ -176,6 +184,10 @@ public class PlannerFragment extends Fragment {
             }
         });
         recyclerViewAgenda.setAdapter(adapter);
+        if (!listEntered) {
+            listEntered = true;
+            Motion.enterList(recyclerViewAgenda);
+        }
     }
 
     private void confirmDelete(Event event) {

@@ -10,6 +10,7 @@ import android.os.Build;
 import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 
 import com.unimate.MainActivity;
 import com.unimate.R;
@@ -27,7 +28,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         long taskId = intent.getLongExtra(EXTRA_TASK_ID, -1);
         String taskTitle = intent.getStringExtra(EXTRA_TASK_TITLE);
 
-        if (taskTitle == null) taskTitle = "Task Reminder";
+        if (taskTitle == null) taskTitle = "A task is due today";
 
         Log.i(TAG, "Notification received for task ID: " + taskId);
 
@@ -49,9 +50,10 @@ public class ReminderReceiver extends BroadcastReceiver {
         );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("UniMate Reminder")
-                .setContentText("Don't forget: " + taskTitle)
+                .setSmallIcon(R.drawable.ic_stat_unimate)
+                .setColor(ContextCompat.getColor(context, R.color.brand_mid))
+                .setContentTitle(taskTitle)
+                .setContentText("Due today. Tap to open it in UniMate.")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent);

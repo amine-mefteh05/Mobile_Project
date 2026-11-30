@@ -1,60 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    UniMate — "Sage" identity, light theme.
+    UniMate — "Evergreen & Marigold" identity, light theme.
 
-    Three greens, each with one job:
-      brand_fill  #A8D5B5  the recognisable light green: primary buttons, FAB, selected states.
-                           Always carries dark text (on_brand), never white.
+    A warm paper page, deep ink-teal for decisions, marigold for energy.
+      brand_fill  #17423F  ink-teal: primary buttons, FAB, selected states. Carries cream text (on_brand).
       brand_mid            controls that need ≥3:1 against white: progress, switches, sliders.
-      brand                deep sage for text, links and icons (≥4.5:1 on bg).
-    Everything else is a warm, slightly green-tinted neutral scale so long sessions stay calm.
+      brand                ink-teal for text, links and icons (≥4.5:1 on bg).
+      spark       #F0B541  marigold: assistant moments, "today", the nav indicator. Always carries
+                           dark text (on_spark) and is never used for body text on paper.
+    Neutrals are warm (paper, not grey) so long study sessions stay calm.
     values-night/colors.xml redefines every token.
 -->
 <resources>
     <!-- Brand -->
-    <color name="brand_fill">#A8D5B5</color>
-    <color name="on_brand">#173022</color>
-    <color name="brand_mid">#5E9673</color>
-    <color name="brand">#47765A</color>
-    <color name="brand_pressed">#2F5A3E</color>
-    <color name="brand_soft">#E4F2E8</color>
-    <color name="on_brand_soft">#2F5A3E</color>
-    <color name="accent">#C5E4CE</color>
+    <color name="brand_fill">#17423F</color>
+    <color name="on_brand">#FBF6EE</color>
+    <color name="brand_mid">#1F6B63</color>
+    <color name="brand">#1D5C55</color>
+    <color name="brand_pressed">#2C5C57</color>
+    <color name="brand_soft">#E2EEEA</color>
+    <color name="on_brand_soft">#17423F</color>
+    <color name="accent">#E2EEEA</color>
 
-    <!-- Assistant moments: a quieter tint of the brand, not a separate colour -->
-    <color name="ai_surface">#F1F7F2</color>
-    <color name="ai_stroke">#D3E7D9</color>
+    <!-- Energy accent -->
+    <color name="spark">#F0B541</color>
+    <color name="on_spark">#2A1F05</color>
+    <color name="spark_soft">#FBEFD3</color>
+    <color name="spark_strong">#8A5B00</color>
+
+    <!-- Hero surface (Home "Right now"): the one dark, inked card on the page -->
+    <color name="hero_bg">#17423F</color>
+    <color name="on_hero">#FBF6EE</color>
+    <color name="on_hero_muted">#B9CFC9</color>
+    <color name="hero_stroke">#2B5753</color>
+
+    <!-- Assistant moments elsewhere: a warm marigold wash -->
+    <color name="ai_surface">#FBF3E1</color>
+    <color name="ai_stroke">#F0DFB8</color>
 
     <!-- Neutrals -->
-    <color name="bg">#F8FAF7</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="surface_muted">#EFF5EF</color>
-    <color name="stroke">#E5EBE5</color>
-    <color name="stroke_strong">#D2DBD3</color>
+    <color name="bg">#F7F3EC</color>
+    <color name="surface">#FFFDF9</color>
+    <color name="surface_muted">#EFE9DF</color>
+    <color name="stroke">#E6DFD3</color>
+    <color name="stroke_strong">#D3CABB</color>
 
-    <!-- Text (secondary darkened from #778278 to keep body copy ≥4.5:1) -->
-    <color name="text_primary">#202820</color>
-    <color name="text_secondary">#636E64</color>
-    <color name="text_tertiary">#8E998F</color>
+    <!-- Text -->
+    <color name="text_primary">#1B2422</color>
+    <color name="text_secondary">#5A615E</color>
+    <color name="text_tertiary">#7E8582</color>
 
-    <!-- Semantic -->
-    <color name="success">#3F7D52</color>
-    <color name="success_soft">#E6F2E9</color>
-    <color name="warning">#9C6114</color>
-    <color name="warning_soft">#F8F0E2</color>
-    <color name="danger">#B23A31</color>
-    <color name="danger_soft">#F9E9E7</color>
+    <!-- Semantic (kept clearly apart from marigold) -->
+    <color name="success">#2F7A57</color>
+    <color name="success_soft">#E3F1E9</color>
+    <color name="warning">#AD4E14</color>
+    <color name="warning_soft">#FBEADF</color>
+    <color name="danger">#B3261E</color>
+    <color name="danger_soft">#F9E4E1</color>
 
-    <!-- Category hues: muted, earthy, used only as small marks.
-         (Names kept for compatibility; values are no longer violet/blue/rose.) -->
-    <color name="hue_violet">#7E6A8C</color>  <!-- heather -->
-    <color name="hue_blue">#4F7085</color>    <!-- slate -->
-    <color name="hue_teal">#3E7F74</color>    <!-- pine -->
-    <color name="hue_amber">#A57A2A</color>   <!-- ochre -->
-    <color name="hue_rose">#A9573D</color>    <!-- clay -->
-    <color name="hue_gray">#6E786F</color>
+    <!-- Category hues: muted, used only as small marks. (Names kept for compatibility.) -->
+    <color name="hue_violet">#6F5A8E</color>  <!-- plum -->
+    <color name="hue_blue">#3F6487</color>    <!-- denim -->
+    <color name="hue_teal">#2E7A70</color>    <!-- pine -->
+    <color name="hue_amber">#9A6A12</color>   <!-- ochre -->
+    <color name="hue_rose">#A64B3A</color>    <!-- brick -->
+    <color name="hue_gray">#68706D</color>
 
-    <color name="favorite">#C9962B</color>
+    <!-- Area identity: one hue per part of the app, used for its labels, tiles and meters. -->
+    <color name="area_tasks">@color/hue_teal</color>
+    <color name="area_planner">@color/hue_blue</color>
+    <color name="area_places">@color/spark_strong</color>
+    <color name="area_opps">@color/hue_violet</color>
+    <color name="area_budget">@color/hue_rose</color>
+
+    <color name="favorite">#D99A17</color>
     <color name="white">#FFFFFF</color>
     <color name="transparent">#00000000</color>
     <color name="scrim">#66000000</color>

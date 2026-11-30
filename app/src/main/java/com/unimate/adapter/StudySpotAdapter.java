@@ -14,6 +14,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.unimate.R;
 import com.unimate.dto.ScoredPlace;
 import com.unimate.model.StudyPlace;
+import com.unimate.view.ui.Motion;
 import com.unimate.view.ui.UiKit;
 
 import java.util.ArrayList;
@@ -114,18 +115,27 @@ public class StudySpotAdapter extends RecyclerView.Adapter<StudySpotAdapter.Spot
             textNoise.setText(UiKit.noiseLabel(place.getNoiseLevel()));
             textPrice.setText(UiKit.priceLabel(place.getPriceLevel()));
 
-            boolean isFav = favoriteIds.contains(place.getId());
-            btnFavorite.setImageResource(isFav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
-            btnFavorite.setImageTintList(isFav ? null : UiKit.colorList(context, R.color.text_tertiary));
-            btnFavorite.setContentDescription(isFav ? "Remove " + place.getName() + " from saved" : "Save " + place.getName());
+            bindFavorite(place);
 
             itemView.setContentDescription(place.getName() + ", match score " + score);
             itemView.setOnClickListener(v -> {
                 if (listener != null) listener.onSpotClick(place);
             });
             btnFavorite.setOnClickListener(v -> {
+                // Toggle in place so the star can confirm with a pop; the list doesn't rebuild.
+                Long id = place.getId();
+                if (!favoriteIds.remove(id)) favoriteIds.add(id);
+                bindFavorite(place);
+                Motion.pop(btnFavorite);
                 if (listener != null) listener.onSpotFavoriteToggle(place);
             });
+        }
+
+        void bindFavorite(StudyPlace place) {
+            boolean isFav = favoriteIds.contains(place.getId());
+            btnFavorite.setImageResource(isFav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
+            btnFavorite.setImageTintList(isFav ? null : UiKit.colorList(context, R.color.text_tertiary));
+            btnFavorite.setContentDescription(isFav ? "Remove " + place.getName() + " from saved" : "Save " + place.getName());
         }
     }
 }

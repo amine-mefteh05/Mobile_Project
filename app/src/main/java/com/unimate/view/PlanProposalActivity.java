@@ -67,10 +67,9 @@ public class PlanProposalActivity extends AppCompatActivity {
             proposedEvents.addAll(proposal.getProposedEvents());
         }
 
-        String explanation = proposal != null ? proposal.getExplanation() : null;
-        textExplanation.setText(explanation != null && !explanation.trim().isEmpty()
-                ? explanation
-                : "Sessions are placed in your free time before each deadline, highest priority first.");
+        // The counts are already in the headline and the warning; this line says how the plan was made.
+        textExplanation.setText("Each block sits in your free time before the task's deadline, most urgent first. "
+                + "Nothing is saved until you add it.");
         textExplanation.setVisibility(View.VISIBLE);
 
         int unscheduled = proposal != null && proposal.getUnscheduledTasks() != null
@@ -124,8 +123,8 @@ public class PlanProposalActivity extends AppCompatActivity {
         textSessionsHint.setVisibility(empty ? View.GONE : View.VISIBLE);
         recyclerViewProposals.setVisibility(empty ? View.GONE : View.VISIBLE);
         if (empty) {
-            UiKit.bindEmptyState(emptyProposals, R.drawable.ic_planner, "No sessions to add",
-                    "You're all caught up, or no pending task fits your free time this week.");
+            UiKit.bindEmptyState(emptyProposals, R.drawable.ic_planner, "Nothing to schedule",
+                    "Either your tasks are done, or none of them fits the free time left this week.");
             emptyProposals.setVisibility(View.VISIBLE);
         } else {
             emptyProposals.setVisibility(View.GONE);

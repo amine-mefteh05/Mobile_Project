@@ -23,6 +23,7 @@
         android:minHeight="44dp" />
 
     <LinearLayout
+        android:id="@+id/layoutTaskBody"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="2dp"
@@ -47,21 +48,6 @@
                 android:textSize="16sp"
                 tools:text="Finish Android Mobile Project" />
 
-            <TextView
-                android:id="@+id/textTaskOverdue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_tag"
-                android:backgroundTint="@color/danger_soft"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="1dp"
-                android:text="Overdue"
-                android:textAppearance="@style/TextAppearance.UniMate.Label"
-                android:textColor="@color/danger"
-                android:textSize="11sp"
-                android:visibility="gone"
-                tools:visibility="visible" />
         </LinearLayout>
 
         <TextView

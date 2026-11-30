@@ -13,5 +13,7 @@
     <dimen name="icon_s">16dp</dimen>
     <dimen name="icon_m">20dp</dimen>
     <dimen name="touch_target">44dp</dimen>
+    <!-- Material minimum for primary tap targets on Android -->
+    <dimen name="touch_target_android">48dp</dimen>
     <dimen name="fab_clearance">96dp</dimen>
 </resources>

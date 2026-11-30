@@ -29,12 +29,14 @@
 
         <activity
             android:name=".view.TaskFormActivity"
+            android:theme="@style/Theme.UniMate.Modal"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".view.EventFormActivity"
+            android:theme="@style/Theme.UniMate.Modal"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:parentActivityName=".MainActivity" />

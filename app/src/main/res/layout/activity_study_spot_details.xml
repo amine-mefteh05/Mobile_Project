@@ -90,17 +90,10 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
-                            android:layout_width="@dimen/icon_s"
-                            android:layout_height="@dimen/icon_s"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_sparkle"
-                            app:tint="@color/brand" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
                             android:layout_weight="1"
                             android:text="Match for you"
                             android:textAppearance="@style/TextAppearance.UniMate.Overline"
@@ -127,6 +120,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_m"
                         android:max="100"
+                        app:indicatorColor="@color/area_places"
                         app:trackColor="@color/ai_stroke"
                         app:trackThickness="6dp" />
 

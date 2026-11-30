@@ -11,7 +11,9 @@
     android:foreground="?attr/selectableItemBackground"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:paddingVertical="10dp">
+    android:minHeight="@dimen/touch_target_android"
+    android:paddingVertical="10dp"
+    android:stateListAnimator="@animator/press_scale">
 
     <TextView
         android:id="@+id/textDayName"
@@ -35,10 +37,10 @@
 
     <View
         android:id="@+id/viewTodayDot"
-        android:layout_width="4dp"
-        android:layout_height="4dp"
+        android:layout_width="5dp"
+        android:layout_height="5dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/bg_circle"
-        android:backgroundTint="@color/brand"
+        android:backgroundTint="@color/spark"
         android:visibility="invisible" />
 </LinearLayout>

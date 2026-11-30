@@ -55,7 +55,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="Spent this week"
-                                android:textAppearance="@style/TextAppearance.UniMate.Overline" />
+                                android:textAppearance="@style/TextAppearance.UniMate.Overline"
+                                android:textColor="@color/area_budget" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnEditBudgetLimit"

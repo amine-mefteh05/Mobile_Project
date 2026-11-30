@@ -25,6 +25,7 @@ import com.unimate.R;
 import com.unimate.adapter.TaskAdapter;
 import com.unimate.controller.TaskController;
 import com.unimate.model.Task;
+import com.unimate.view.ui.Motion;
 import com.unimate.view.ui.UiKit;
 
 import java.util.List;
@@ -47,6 +48,12 @@ public class TasksFragment extends Fragment {
     private String selectedCategory = "ALL";
     private String selectedStatus = "ALL";
     private String selectedSort = "Deadline";
+
+    /** Lets the checkbox confirmation land before the row re-sorts or leaves a filtered list. */
+    private static final long COMPLETE_SETTLE_MS = 280;
+    private final Runnable reloadTasks = this::loadTasksData;
+    /** Rows cascade in on the first visit per app session only; later visits just fade through. */
+    private static boolean listEntered = false;
 
     @Nullable
     @Override
@@ -79,6 +86,7 @@ public class TasksFragment extends Fragment {
 
         recyclerViewTasks.setLayoutManager(new LinearLayoutManager(requireContext()));
         UiKit.addDividers(recyclerViewTasks);
+        Motion.tuneList(recyclerViewTasks);
         adapter = new TaskAdapter(requireContext(), null, new TaskAdapter.OnTaskActionListener() {
             @Override
             public void onTaskClick(Task task) {
@@ -91,11 +99,11 @@ public class TasksFragment extends Fragment {
             public void onTaskStatusChanged(Task task, boolean isDone) {
                 if (isDone) {
                     taskController.markTaskDone(task.getId());
+                    showCompletedSnackbar(task);
                 } else {
                     taskController.markTaskPending(task.getId());
                 }
-                // Post so the checkbox animation is not cut off by the rebind.
-                recyclerViewTasks.post(TasksFragment.this::loadTasksData);
+                scheduleReload();
             }
 
             @Override
@@ -148,6 +156,28 @@ public class TasksFragment extends Fragment {
         });
     }
 
+    private void scheduleReload() {
+        recyclerViewTasks.removeCallbacks(reloadTasks);
+        recyclerViewTasks.postDelayed(reloadTasks, Motion.reduced(getContext()) ? 0 : COMPLETE_SETTLE_MS);
+    }
+
+    private void showCompletedSnackbar(Task task) {
+        if (getView() == null) return;
+        Snackbar.make(getView(), "“" + task.getTitle() + "” marked as done", Snackbar.LENGTH_LONG)
+                .setAnchorView(fabAddTask)
+                .setAction("Undo", v -> {
+                    taskController.markTaskPending(task.getId());
+                    scheduleReload();
+                })
+                .show();
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (recyclerViewTasks != null) recyclerViewTasks.removeCallbacks(reloadTasks);
+        super.onDestroyView();
+    }
+
     private void setupClickListeners() {
         fabAddTask.setOnClickListener(v -> startActivity(new Intent(requireContext(), TaskFormActivity.class)));
     }
@@ -164,7 +194,7 @@ public class TasksFragment extends Fragment {
             }
         }
         String summary = pending + " to do";
-        if (overdue > 0) summary += " · " + overdue + " overdue";
+        if (overdue > 0) summary += " · " + overdue + " past due";
         textSummary.setText(summary);
     }
 
@@ -177,14 +207,18 @@ public class TasksFragment extends Fragment {
         if (tasks == null || tasks.isEmpty()) {
             boolean filtered = !"ALL".equals(selectedCategory) || !"ALL".equals(selectedStatus);
             UiKit.bindEmptyState(emptyTasks, R.drawable.ic_tasks,
-                    filtered ? "No matching tasks" : "No tasks yet",
-                    filtered ? "Try another filter." : "Add your first assignment, exam or project.");
-            emptyTasks.setVisibility(View.VISIBLE);
+                    filtered ? "No tasks match these filters" : "No tasks yet",
+                    filtered ? "Switch back to All to see everything." : "Use + Task to add an assignment, an exam or a project.");
             recyclerViewTasks.setVisibility(View.GONE);
+            Motion.setShown(emptyTasks, true);
         } else {
             emptyTasks.setVisibility(View.GONE);
             recyclerViewTasks.setVisibility(View.VISIBLE);
             adapter.setTasks(tasks);
+            if (!listEntered) {
+                listEntered = true;
+                Motion.enterList(recyclerViewTasks);
+            }
         }
     }
 
@@ -196,7 +230,8 @@ public class TasksFragment extends Fragment {
                 .setPositiveButton("Delete", (d, w) -> {
                     boolean success = taskController.deleteTask(task.getId());
                     if (success && getView() != null) {
-                        Snackbar.make(getView(), "Task deleted", Snackbar.LENGTH_SHORT).show();
+                        Snackbar.make(getView(), "Task deleted", Snackbar.LENGTH_SHORT)
+                                .setAnchorView(fabAddTask).show();
                         loadTasksData();
                     }
                 })

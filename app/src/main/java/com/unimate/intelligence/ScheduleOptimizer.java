@@ -211,7 +211,7 @@ public class ScheduleOptimizer {
             }
         }
 
-        String explanation = String.format("Proposed %d study sessions. %d tasks could not be fully scheduled.",
+        String explanation = String.format("%d study sessions proposed; %d tasks didn't fit this week.",
                 proposedEvents.size(), unscheduledTasks.size());
 
         return new PlanProposal(proposedEvents, unscheduledTasks, explanation);

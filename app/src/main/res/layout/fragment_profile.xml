@@ -47,11 +47,11 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_circle"
-                android:backgroundTint="@color/brand_soft"
+                android:backgroundTint="@color/brand_fill"
                 android:gravity="center"
                 android:importantForAccessibility="no"
                 android:textAppearance="@style/TextAppearance.UniMate.Title"
-                android:textColor="@color/on_brand_soft"
+                android:textColor="@color/on_brand"
                 tools:text="CM" />
 
             <LinearLayout
@@ -91,15 +91,19 @@
             android:text="This week"
             android:textAppearance="@style/TextAppearance.UniMate.Overline" />
 
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="-14dp"
-            android:layout_marginTop="@dimen/space_m"
             android:baselineAligned="false"
             android:divider="@drawable/divider_hairline"
-            android:dividerPadding="6dp"
+            android:dividerPadding="10dp"
             android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_s"
             android:showDividers="middle">
 
             <include
@@ -123,13 +127,14 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1" />
         </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Budget shortcut -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnProfileOpenBudget"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginTop="@dimen/space_m"
             android:clickable="true"
             android:contentDescription="Open weekly budget"
             android:focusable="true">
@@ -261,7 +266,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Smart planning only schedules sessions inside this window."
+            android:text="Plan my week only books study time between these hours."
             android:textAppearance="@style/TextAppearance.UniMate.Caption" />
 
         <LinearLayout
@@ -327,7 +332,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tell UniMate what matters most when it ranks places for you."
+            android:text="Discover ranks places using these weights."
             android:textAppearance="@style/TextAppearance.UniMate.Caption" />
 
         <LinearLayout

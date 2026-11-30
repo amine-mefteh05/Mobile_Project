@@ -1,41 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- UniMate — "Sage" identity, dark theme. Deep green-black neutrals; the light green fill stays. -->
+<!-- UniMate — "Evergreen & Marigold", dark theme. Deep ink-green neutrals; pale teal decides, marigold energises. -->
 <resources>
-    <color name="brand_fill">#A8D5B5</color>
-    <color name="on_brand">#132219</color>
-    <color name="brand_mid">#8CC49E</color>
-    <color name="brand">#9CCFAB</color>
-    <color name="brand_pressed">#BFE3CA</color>
-    <color name="brand_soft">#1E2C22</color>
-    <color name="on_brand_soft">#BFE3CA</color>
-    <color name="accent">#2C4234</color>
+    <color name="brand_fill">#A6D8CC</color>
+    <color name="on_brand">#0C2421</color>
+    <color name="brand_mid">#74C2B2</color>
+    <color name="brand">#8DD0C1</color>
+    <color name="brand_pressed">#C6EAE1</color>
+    <color name="brand_soft">#1B2E2B</color>
+    <color name="on_brand_soft">#C1E6DC</color>
+    <color name="accent">#1B2E2B</color>
 
-    <color name="ai_surface">#162019</color>
-    <color name="ai_stroke">#26382B</color>
+    <color name="spark">#F2BC4E</color>
+    <color name="on_spark">#241A03</color>
+    <color name="spark_soft">#332A12</color>
+    <color name="spark_strong">#F4C866</color>
 
-    <color name="bg">#0E1310</color>
-    <color name="surface">#151B17</color>
-    <color name="surface_muted">#1C241E</color>
-    <color name="stroke">#242E27</color>
-    <color name="stroke_strong">#334036</color>
+    <color name="hero_bg">#1C3A36</color>
+    <color name="on_hero">#EEF5F2</color>
+    <color name="on_hero_muted">#A9C5BE</color>
+    <color name="hero_stroke">#2A4A46</color>
 
-    <color name="text_primary">#E5ECE6</color>
-    <color name="text_secondary">#A2AEA4</color>
-    <color name="text_tertiary">#748176</color>
+    <color name="ai_surface">#211D12</color>
+    <color name="ai_stroke">#3A321C</color>
 
-    <color name="success">#8CC49E</color>
-    <color name="success_soft">#1B2A20</color>
-    <color name="warning">#E2B266</color>
-    <color name="warning_soft">#2A2216</color>
-    <color name="danger">#EE8C82</color>
-    <color name="danger_soft">#301B19</color>
+    <color name="bg">#101514</color>
+    <color name="surface">#171D1C</color>
+    <color name="surface_muted">#202826</color>
+    <color name="stroke">#27312F</color>
+    <color name="stroke_strong">#38443F</color>
 
-    <color name="hue_violet">#B9A6C6</color>
-    <color name="hue_blue">#9AB6C8</color>
-    <color name="hue_teal">#86C2B6</color>
-    <color name="hue_amber">#D9B46A</color>
-    <color name="hue_rose">#DD9A82</color>
-    <color name="hue_gray">#A2AEA4</color>
+    <color name="text_primary">#ECE8E0</color>
+    <color name="text_secondary">#AAB1AD</color>
+    <color name="text_tertiary">#808985</color>
 
-    <color name="favorite">#E3B85A</color>
+    <color name="success">#7FCAA3</color>
+    <color name="success_soft">#16271F</color>
+    <color name="warning">#F0A06B</color>
+    <color name="warning_soft">#2C1D13</color>
+    <color name="danger">#F08A80</color>
+    <color name="danger_soft">#311A18</color>
+
+    <color name="hue_violet">#B8A6D4</color>
+    <color name="hue_blue">#98B8D6</color>
+    <color name="hue_teal">#86C7BB</color>
+    <color name="hue_amber">#E0B867</color>
+    <color name="hue_rose">#E39C8A</color>
+    <color name="hue_gray">#A3ABA7</color>
+
+    <color name="favorite">#F2BC4E</color>
 </resources>

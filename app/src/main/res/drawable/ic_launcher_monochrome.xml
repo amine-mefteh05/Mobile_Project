@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    UniMate themed icon (Android 13+). Same geometry as ic_launcher_foreground; only alpha is
+    used, the system tints it. The 2dp gap keeps the dot readable as a separate form.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M38.5,37L38.5,53A15.5,15.5 0,0 0,69.5 53L69.5,37"
+        android:strokeWidth="10.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M48.25,55.5a5.75,5.75 0,1 0,11.5 0a5.75,5.75 0,1 0,-11.5 0z" />
+</vector>

@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.ColorRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,6 +33,7 @@ import com.unimate.model.Event;
 import com.unimate.model.Student;
 import com.unimate.model.StudyPlace;
 import com.unimate.model.Task;
+import com.unimate.view.ui.Motion;
 import com.unimate.view.ui.UiKit;
 
 import java.time.LocalDate;
@@ -59,6 +61,9 @@ public class HomeFragment extends Fragment {
     private BudgetController budgetController;
     private PreferencesManager prefsManager;
 
+    /** The staggered briefing entrance plays once per app launch, not on every tab switch. */
+    private static boolean introPlayed = false;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -74,6 +79,15 @@ public class HomeFragment extends Fragment {
         setupClickListeners();
 
         return view;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (!introPlayed && savedInstanceState == null) {
+            introPlayed = true;
+            Motion.staggerChildren(view.findViewById(R.id.homeContent));
+        }
     }
 
     @Override
@@ -105,10 +119,11 @@ public class HomeFragment extends Fragment {
         btnQuickAddEvent = view.findViewById(R.id.btnQuickAddEvent);
         btnQuickPlanWeek = view.findViewById(R.id.btnQuickPlanWeek);
         btnQuickBudget = view.findViewById(R.id.btnQuickBudget);
-        bindQuickAction(btnQuickAddTask, R.drawable.ic_add, "Task");
-        bindQuickAction(btnQuickAddEvent, R.drawable.ic_event, "Event");
-        bindQuickAction(btnQuickPlanWeek, R.drawable.ic_sparkle, "Plan week");
-        bindQuickAction(btnQuickBudget, R.drawable.ic_budget, "Budget");
+        // Each shortcut wears the colour of the part of the app it opens.
+        bindQuickAction(btnQuickAddTask, R.drawable.ic_add, "Task", R.color.area_tasks);
+        bindQuickAction(btnQuickAddEvent, R.drawable.ic_event, "Event", R.color.area_planner);
+        bindQuickAction(btnQuickPlanWeek, R.drawable.ic_timer, "Plan week", R.color.area_planner);
+        bindQuickAction(btnQuickBudget, R.drawable.ic_budget, "Budget", R.color.area_budget);
 
         cardBudgetBanner = view.findViewById(R.id.cardHomeBudgetBanner);
         textBudgetBannerText = view.findViewById(R.id.textHomeBudgetBanner);
@@ -116,14 +131,18 @@ public class HomeFragment extends Fragment {
         recyclerViewTodayAgenda = view.findViewById(R.id.recyclerViewTodayAgenda);
         emptyAgenda = view.findViewById(R.id.emptyAgenda);
         UiKit.bindEmptyState(emptyAgenda, R.drawable.ic_event,
-                "Your day is clear", "Nothing scheduled today. Add an event or plan study time.");
+                "Nothing on the calendar today", "Classes and study sessions you add will show up here.");
 
         recyclerViewTodayAgenda.setLayoutManager(new LinearLayoutManager(requireContext()));
         UiKit.addDividers(recyclerViewTodayAgenda);
+        Motion.tuneList(recyclerViewTodayAgenda);
     }
 
-    private void bindQuickAction(View tile, @DrawableRes int icon, String label) {
-        ((ImageView) tile.findViewById(R.id.quickIcon)).setImageResource(icon);
+    private void bindQuickAction(View tile, @DrawableRes int icon, String label, @ColorRes int area) {
+        ImageView iconView = tile.findViewById(R.id.quickIcon);
+        iconView.setImageResource(icon);
+        iconView.setBackgroundTintList(UiKit.tileTint(requireContext(), area));
+        iconView.setImageTintList(UiKit.colorList(requireContext(), area));
         ((TextView) tile.findViewById(R.id.quickLabel)).setText(label);
         tile.setContentDescription(label);
     }
@@ -188,7 +207,7 @@ public class HomeFragment extends Fragment {
 
             // Budget warning
             boolean isTight = budgetController.isBudgetTight();
-            cardBudgetBanner.setVisibility(isTight ? View.VISIBLE : View.GONE);
+            Motion.setShown(cardBudgetBanner, isTight);
             if (isTight && getView() != null) {
                 boolean over = budgetController.getCurrentWeekSpent() > budgetController.getWeeklyBudgetLimit();
                 ((android.widget.TextView) getView().findViewById(R.id.textHomeBudgetBannerTitle))
@@ -199,8 +218,8 @@ public class HomeFragment extends Fragment {
 
             // Today's agenda (read-only here; editing lives in the Planner)
             if (todayEvents == null || todayEvents.isEmpty()) {
-                emptyAgenda.setVisibility(View.VISIBLE);
                 recyclerViewTodayAgenda.setVisibility(View.GONE);
+                Motion.setShown(emptyAgenda, true);
             } else {
                 emptyAgenda.setVisibility(View.GONE);
                 recyclerViewTodayAgenda.setVisibility(View.VISIBLE);
@@ -221,8 +240,8 @@ public class HomeFragment extends Fragment {
             if (suggestion != null) {
                 bindSuggestion(suggestion);
             } else {
-                textSuggestionTitle.setText("You're all caught up");
-                textSuggestionDesc.setText("No suggestion right now. Add tasks to get personalised recommendations.");
+                textSuggestionTitle.setText("Nothing to suggest yet");
+                textSuggestionDesc.setText("Add a task and this card will suggest what to work on next.");
                 layoutSuggestionReason.setVisibility(View.GONE);
                 layoutRecommendedSpot.setVisibility(View.GONE);
                 btnWhatNowAction.setVisibility(View.GONE);
@@ -245,7 +264,7 @@ public class HomeFragment extends Fragment {
         StudyPlace place = suggestion.getRecommendedPlace();
         if (place != null) {
             layoutRecommendedSpot.setVisibility(View.VISIBLE);
-            textRecommendedSpot.setText("Best spot right now: " + place.getName());
+            textRecommendedSpot.setText("Good place for it: " + place.getName());
             layoutRecommendedSpot.setOnClickListener(v -> {
                 Intent intent = new Intent(requireContext(), StudySpotDetailsActivity.class);
                 intent.putExtra(StudySpotDetailsActivity.EXTRA_PLACE_ID, place.getId());

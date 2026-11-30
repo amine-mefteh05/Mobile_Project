@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Home is a morning briefing, read top to bottom:
-      greeting → what to do right now → the day in numbers → shortcuts → today's timeline.
-    Few containers: the assistant note is set off by a green rule, metrics by hairlines.
+      greeting → what to do right now (the one inked card) → the day in numbers → shortcuts → today.
+    The direct children of @id/homeContent are the blocks that stagger in on first open.
 -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,6 +13,7 @@
     android:fillViewport="true">
 
     <LinearLayout
+        android:id="@+id/homeContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -24,65 +25,67 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/textHomeDate"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
                 android:layout_weight="1"
-                android:textAppearance="@style/TextAppearance.UniMate.Overline"
-                tools:text="Thursday, 19 November" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textHomeDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.UniMate.Overline"
+                    tools:text="Thursday, 19 November" />
+
+                <TextView
+                    android:id="@+id/textHomeGreeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.UniMate.Display"
+                    tools:text="Good evening, Alex" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/textHomeAvatar"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/touch_target_android"
+                android:layout_height="@dimen/touch_target_android"
+                android:layout_gravity="top"
+                android:layout_marginStart="@dimen/space_m"
                 android:background="@drawable/bg_circle"
-                android:backgroundTint="@color/accent"
+                android:backgroundTint="@color/brand_fill"
                 android:clickable="true"
                 android:contentDescription="Open profile"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
+                android:stateListAnimator="@animator/press_scale"
                 android:textAppearance="@style/TextAppearance.UniMate.Label"
                 android:textColor="@color/on_brand"
+                android:textSize="14sp"
                 tools:text="AD" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/textHomeGreeting"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginEnd="40dp"
-            android:accessibilityHeading="true"
-            android:textAppearance="@style/TextAppearance.UniMate.Display"
-            tools:text="Good evening, Alex" />
-
-        <!-- ===== Right now (assistant) ===== -->
-        <LinearLayout
+        <!-- ===== Right now (assistant hero) ===== -->
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAssistant"
+            style="@style/Widget.UniMate.Card.Hero"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:orientation="horizontal">
-
-            <View
-                android:layout_width="3dp"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_accent_bar"
-                android:backgroundTint="@color/brand_fill" />
+            android:layout_marginTop="@dimen/space_xl">
 
             <LinearLayout
                 android:id="@+id/layoutAssistantContent"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_weight="1"
                 android:animateLayoutChanges="true"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:padding="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -91,20 +94,21 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
+                        android:id="@+id/iconAssistantSpark"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_sparkle"
-                        app:tint="@color/brand" />
+                        android:src="@drawable/ic_clock"
+                        app:tint="@color/spark" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:text="Right now"
                         android:textAppearance="@style/TextAppearance.UniMate.Overline"
-                        android:textColor="@color/brand" />
+                        android:textColor="@color/spark" />
 
                     <TextView
                         android:id="@+id/textAssistantTime"
@@ -112,49 +116,51 @@
                         android:layout_height="wrap_content"
                         android:fontFeatureSettings="tnum"
                         android:textAppearance="@style/TextAppearance.UniMate.Label"
-                        android:textColor="@color/text_tertiary"
+                        android:textColor="@color/on_hero_muted"
                         tools:text="14:05" />
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/textSuggestionTitle"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="14dp"
                     android:text="Looking at your day…"
-                    android:textAppearance="@style/TextAppearance.UniMate.Title" />
+                    android:textAppearance="@style/TextAppearance.UniMate.HeroTitle" />
 
                 <TextView
                     android:id="@+id/textSuggestionDesc"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:lineSpacingExtra="3dp"
-                    android:textAppearance="@style/TextAppearance.UniMate.BodySecondary"
+                    android:textAppearance="@style/TextAppearance.UniMate.Body"
+                    android:textColor="@color/on_hero_muted"
                     tools:text="You have a 90 minute window before your next class." />
 
                 <LinearLayout
                     android:id="@+id/layoutSuggestionReason"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Why  "
+                        android:text="Why this one"
                         android:textAppearance="@style/TextAppearance.UniMate.Label"
-                        android:textColor="@color/text_primary" />
+                        android:textColor="@color/on_hero" />
 
                     <TextView
                         android:id="@+id/textSuggestionReason"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:lineSpacingExtra="2dp"
                         android:textAppearance="@style/TextAppearance.UniMate.Caption"
-                        android:textStyle="italic"
+                        android:textColor="@color/on_hero_muted"
                         tools:text="It is the most urgent pending task and fits the free slot." />
                 </LinearLayout>
 
@@ -162,24 +168,24 @@
                     android:id="@+id/layoutRecommendedSpot"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="-4dp"
+                    android:layout_marginStart="-6dp"
                     android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
-                    android:minHeight="36dp"
+                    android:minHeight="@dimen/touch_target_android"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="4dp"
+                    android:paddingHorizontal="6dp"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_location"
-                        app:tint="@color/brand" />
+                        app:tint="@color/spark" />
 
                     <TextView
                         android:id="@+id/textRecommendedSpot"
@@ -187,81 +193,75 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:textAppearance="@style/TextAppearance.UniMate.Label"
-                        android:textColor="@color/brand"
+                        android:textColor="@color/spark"
                         android:textSize="13sp"
                         tools:text="Best spot right now: Campus Central Library" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnWhatNowAction"
+                    style="@style/Widget.UniMate.Button.Spark"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:minHeight="42dp"
+                    android:layout_marginTop="10dp"
+                    android:minHeight="@dimen/touch_target_android"
                     android:text="Open task"
                     android:visibility="gone"
                     app:icon="@drawable/ic_arrow_forward"
                     app:iconGravity="textEnd"
                     tools:visibility="visible" />
             </LinearLayout>
-        </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- ===== The day in numbers ===== -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="28dp"
-            android:background="@color/stroke" />
-
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="-14dp"
-            android:baselineAligned="false"
-            android:divider="@drawable/divider_hairline"
-            android:dividerPadding="6dp"
-            android:orientation="horizontal"
-            android:paddingVertical="14dp"
-            android:showDividers="middle">
+            android:layout_marginTop="@dimen/space_m">
 
-            <include
-                android:id="@+id/statTasks"
-                layout="@layout/view_stat_tile"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1" />
+                android:baselineAligned="false"
+                android:divider="@drawable/divider_hairline"
+                android:dividerPadding="10dp"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/space_s"
+                android:showDividers="middle">
 
-            <include
-                android:id="@+id/statEvents"
-                layout="@layout/view_stat_tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
+                <include
+                    android:id="@+id/statTasks"
+                    layout="@layout/view_stat_tile"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
 
-            <include
-                android:id="@+id/statBudget"
-                layout="@layout/view_stat_tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
-        </LinearLayout>
+                <include
+                    android:id="@+id/statEvents"
+                    layout="@layout/view_stat_tile"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/stroke" />
+                <include
+                    android:id="@+id/statBudget"
+                    layout="@layout/view_stat_tile"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- ===== Budget alert (only when tight) ===== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardHomeBudgetBanner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
+            android:layout_marginTop="@dimen/space_m"
             android:clickable="true"
             android:focusable="true"
             android:visibility="gone"
             app:cardBackgroundColor="@color/warning_soft"
-            app:cardCornerRadius="10dp"
             app:strokeWidth="0dp"
             tools:visibility="visible">
 
@@ -270,12 +270,12 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="12dp">
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
 
                 <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_warning"
                     app:tint="@color/warning" />
@@ -299,7 +299,7 @@
                         android:id="@+id/textHomeBudgetBanner"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="1dp"
+                        android:layout_marginTop="2dp"
                         android:textAppearance="@style/TextAppearance.UniMate.Caption"
                         android:textColor="@color/text_primary"
                         tools:text="82.00 of 100.00 TND used this week" />
@@ -318,7 +318,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="-8dp"
+            android:layout_marginHorizontal="-4dp"
             android:layout_marginTop="@dimen/space_xl"
             android:orientation="horizontal">
 
@@ -355,8 +355,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="bottom"
+            android:layout_marginTop="28dp"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
@@ -373,22 +373,39 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="-8dp"
-                android:text="Week view" />
+                android:minHeight="@dimen/touch_target_android"
+                android:text="Week view"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="textEnd"
+                app:iconPadding="2dp"
+                app:iconSize="16dp" />
         </LinearLayout>
 
-        <include
-            android:id="@+id/emptyAgenda"
-            layout="@layout/view_empty_state"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone" />
+            android:layout_marginTop="@dimen/space_s">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerViewTodayAgenda"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:nestedScrollingEnabled="false" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <include
+                    android:id="@+id/emptyAgenda"
+                    layout="@layout/view_empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewTodayAgenda"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="@dimen/card_padding"
+                    android:paddingVertical="4dp" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

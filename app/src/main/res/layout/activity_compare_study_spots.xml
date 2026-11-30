@@ -69,19 +69,11 @@
                     android:orientation="horizontal"
                     android:padding="@dimen/card_padding">
 
-                    <ImageView
-                        android:layout_width="@dimen/icon_m"
-                        android:layout_height="@dimen/icon_m"
-                        android:layout_marginTop="1dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_sparkle"
-                        app:tint="@color/brand" />
 
                     <TextView
                         android:id="@+id/textCompareVerdict"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_m"
                         android:layout_weight="1"
                         android:textAppearance="@style/TextAppearance.UniMate.Body"
                         tools:text="Central Library is the better match for your preferences — quieter and free." />

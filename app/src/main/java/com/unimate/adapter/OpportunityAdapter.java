@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.unimate.R;
 import com.unimate.model.Opportunity;
+import com.unimate.view.ui.Motion;
 import com.unimate.view.ui.UiKit;
 
 import java.util.ArrayList;
@@ -103,17 +104,26 @@ public class OpportunityAdapter extends RecyclerView.Adapter<OpportunityAdapter.
             textDeadline.setTextColor(UiKit.color(context, tone));
             UiKit.setLeadingIcon(textDeadline, R.drawable.ic_flag, tone, 14);
 
-            boolean isFav = favoriteIds.contains(opp.getId());
-            btnFavorite.setImageResource(isFav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
-            btnFavorite.setImageTintList(isFav ? null : UiKit.colorList(context, R.color.text_tertiary));
-            btnFavorite.setContentDescription(isFav ? "Remove " + opp.getTitle() + " from saved" : "Save " + opp.getTitle());
+            bindFavorite(opp);
 
             itemView.setOnClickListener(v -> {
                 if (listener != null) listener.onOppClick(opp);
             });
             btnFavorite.setOnClickListener(v -> {
+                // Toggle in place so the star can confirm with a pop; the list doesn't rebuild.
+                Long id = opp.getId();
+                if (!favoriteIds.remove(id)) favoriteIds.add(id);
+                bindFavorite(opp);
+                Motion.pop(btnFavorite);
                 if (listener != null) listener.onOppFavoriteToggle(opp);
             });
+        }
+
+        void bindFavorite(Opportunity opp) {
+            boolean isFav = favoriteIds.contains(opp.getId());
+            btnFavorite.setImageResource(isFav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
+            btnFavorite.setImageTintList(isFav ? null : UiKit.colorList(context, R.color.text_tertiary));
+            btnFavorite.setContentDescription(isFav ? "Remove " + opp.getTitle() + " from saved" : "Save " + opp.getTitle());
         }
     }
 }

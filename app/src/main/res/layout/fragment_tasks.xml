@@ -36,7 +36,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/TextAppearance.UniMate.Overline"
-                        tools:text="3 pending · 1 overdue" />
+                        android:textColor="@color/area_tasks"
+                        tools:text="3 to do · 1 past due" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -98,7 +99,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Overdue" />
+                    android:text="Past due" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
         </LinearLayout>
 

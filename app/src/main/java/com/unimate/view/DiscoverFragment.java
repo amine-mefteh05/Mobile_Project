@@ -29,6 +29,7 @@ import com.unimate.model.Favorite;
 import com.unimate.model.Opportunity;
 import com.unimate.model.StudyPlace;
 import com.unimate.repository.FavoriteRepository;
+import com.unimate.view.ui.Motion;
 import com.unimate.view.ui.UiKit;
 
 import java.util.List;
@@ -52,6 +53,8 @@ public class DiscoverFragment extends Fragment {
 
     private boolean isStudySpotsTab = true;
     private String selectedCategory = "All";
+    /** Rows cascade in on the first visit per app session only. */
+    private static boolean listEntered = false;
 
     @Nullable
     @Override
@@ -85,6 +88,7 @@ public class DiscoverFragment extends Fragment {
 
         recyclerViewDiscover.setLayoutManager(new LinearLayoutManager(requireContext()));
         UiKit.addDividers(recyclerViewDiscover);
+        Motion.tuneList(recyclerViewDiscover);
     }
 
     private void setupTabs() {
@@ -94,6 +98,11 @@ public class DiscoverFragment extends Fragment {
             editSearch.setHint(isStudySpotsTab ? "Search study spots" : "Search opportunities");
             buildCategoryChips();
             loadDiscoverData();
+            // Spots sit to the left of Opportunities in the toggle: content follows that geometry.
+            int direction = isStudySpotsTab ? -1 : 1;
+            Motion.slideInFrom(recyclerViewDiscover.getVisibility() == View.VISIBLE
+                    ? recyclerViewDiscover : emptyDiscover, direction);
+            Motion.slideInFrom(textCaption, direction);
         });
         buildCategoryChips();
     }
@@ -140,8 +149,14 @@ public class DiscoverFragment extends Fragment {
 
     private void showEmpty(String title, String subtitle) {
         UiKit.bindEmptyState(emptyDiscover, isStudySpotsTab ? R.drawable.ic_location : R.drawable.ic_trophy, title, subtitle);
-        emptyDiscover.setVisibility(View.VISIBLE);
         recyclerViewDiscover.setVisibility(View.GONE);
+        Motion.setShown(emptyDiscover, true);
+    }
+
+    private void maybeEnterList() {
+        if (listEntered) return;
+        listEntered = true;
+        Motion.enterList(recyclerViewDiscover);
     }
 
     private void showList() {
@@ -177,10 +192,11 @@ public class DiscoverFragment extends Fragment {
 
                 @Override
                 public void onSpotFavoriteToggle(StudyPlace place) {
+                    // The adapter already updated the star; favourites don't change the ranking.
                     spotController.toggleFavorite(place.getId());
-                    loadDiscoverData();
                 }
             }));
+            maybeEnterList();
         } else {
             List<Opportunity> opps = oppController.getOpportunities(query, category);
             List<Long> favIds = favRepo.getFavoriteItemIds(Favorite.FavoriteType.OPPORTUNITY);
@@ -203,10 +219,11 @@ public class DiscoverFragment extends Fragment {
 
                 @Override
                 public void onOppFavoriteToggle(Opportunity opp) {
+                    // The adapter already updated the star; favourites don't change the order.
                     oppController.toggleFavorite(opp.getId());
-                    loadDiscoverData();
                 }
             }));
+            maybeEnterList();
         }
     }
 }

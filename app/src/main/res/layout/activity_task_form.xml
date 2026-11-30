@@ -210,7 +210,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_marginTop="6dp"
-                android:text="Effort is how long you expect it to take — smart planning uses it."
+                android:text="Roughly how long it will take. Plan my week uses this to size study blocks."
                 android:textAppearance="@style/TextAppearance.UniMate.Caption" />
 
             <!-- Reminder: a settings row set off by a hairline, not a card -->

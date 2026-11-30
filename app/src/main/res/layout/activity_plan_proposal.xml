@@ -44,18 +44,11 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <ImageView
-                            android:layout_width="@dimen/icon_s"
-                            android:layout_height="@dimen/icon_s"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_sparkle"
-                            app:tint="@color/brand" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="Suggested plan"
+                            android:text="Proposed for this week"
                             android:textAppearance="@style/TextAppearance.UniMate.Overline"
                             android:textColor="@color/brand" />
                     </LinearLayout>

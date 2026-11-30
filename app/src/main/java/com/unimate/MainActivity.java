@@ -76,7 +76,9 @@ public class MainActivity extends AppCompatActivity {
         if (selectedFragment == null) return false;
 
         androidx.fragment.app.FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
-        if (animate) tx.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out);
+        // Fade-through: the old tab clears quickly, the new one settles in (res/anim/tab_*).
+        if (animate) tx.setCustomAnimations(R.anim.tab_enter, R.anim.tab_exit);
+        tx.setReorderingAllowed(true);
         tx.replace(R.id.fragmentContainer, selectedFragment).commit();
         return true;
     }
