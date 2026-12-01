@@ -1,0 +1,215 @@
+1
+00:00:01,253 --> 00:00:04,038
+UniMate, c'est l'application
+Android qui aide un étudiant
+
+2
+00:00:04,108 --> 00:00:07,276
+à savoir quoi faire, quand, et où.
+
+3
+00:00:08,050 --> 00:00:10,818
+Imaginez. Il est 11 h 15,
+
+4
+00:00:10,888 --> 00:00:13,630
+et votre prochain cours n'est qu'à 14 h.
+
+5
+00:00:13,700 --> 00:00:18,355
+Un examen samedi, un projet à
+rendre vendredi, un budget serré…
+
+6
+00:00:18,425 --> 00:00:22,430
+Alors, vous faites quoi ? Et surtout, où ?
+
+7
+00:00:22,500 --> 00:00:28,268
+Pour répondre, il faut ouvrir l'agenda,
+les notes, la liste de tâches, les cartes…
+
+8
+00:00:28,338 --> 00:00:30,618
+Des outils qui ne se parlent pas.
+
+9
+00:00:30,688 --> 00:00:34,850
+Résultat ? On hésite… et on perd du temps.
+
+10
+00:00:35,662 --> 00:00:37,942
+UniMate s'adresse aux étudiants.
+
+11
+00:00:38,012 --> 00:00:41,255
+Tout reste sur le téléphone :
+ni compte, ni serveur,
+
+12
+00:00:41,325 --> 00:00:43,924
+et l'application fonctionne hors ligne.
+
+13
+00:00:44,770 --> 00:00:47,800
+Elle regroupe cinq espaces :
+l'accueil, le planning,
+
+14
+00:00:47,870 --> 00:00:50,675
+Découvrir, les tâches et le profil.
+
+15
+00:00:50,745 --> 00:00:54,033
+Et surtout, ces modules
+se passent le relais.
+
+16
+00:00:54,865 --> 00:00:59,403
+Dès l'ouverture, l'accueil répond à
+une question : que faire maintenant ?
+
+17
+00:00:59,473 --> 00:01:04,718
+Ici, il conseille de finir le projet
+Android : priorité haute, à rendre vendredi,
+
+18
+00:01:04,788 --> 00:01:07,481
+et vous êtes libre jusqu'à 14 h.
+
+19
+00:01:07,551 --> 00:01:10,574
+Comme il reste plus d'une heure,
+il propose aussi un lieu :
+
+20
+00:01:10,644 --> 00:01:13,008
+la bibliothèque du campus.
+
+21
+00:01:13,078 --> 00:01:15,850
+Un clic ouvre la tâche,
+un autre ouvre le lieu,
+
+22
+00:01:15,920 --> 00:01:18,523
+et on peut le comparer à un autre.
+
+23
+00:01:19,405 --> 00:01:23,403
+Dans Découvrir, un atelier
+Android ferme dans cinq jours.
+
+24
+00:01:23,473 --> 00:01:27,021
+D'habitude, on le note
+quelque part… et on l'oublie.
+
+25
+00:01:27,091 --> 00:01:30,679
+Ici, on ouvre l'atelier, on
+l'ajoute aux tâches en un clic,
+
+26
+00:01:30,749 --> 00:01:33,576
+et sa date limite devient une tâche.
+
+27
+00:01:34,762 --> 00:01:37,180
+Reste à organiser la semaine.
+
+28
+00:01:37,250 --> 00:01:40,292
+L'application propose sept séances
+de travail dans le temps libre,
+
+29
+00:01:40,362 --> 00:01:44,654
+avant chaque échéance ; on
+y retrouve même l'atelier.
+
+30
+00:01:44,724 --> 00:01:47,492
+Rien n'est enregistré sans votre accord.
+
+31
+00:01:47,562 --> 00:01:50,467
+Vous validez, et le planning
+se remplit autour des cours,
+
+32
+00:01:50,537 --> 00:01:53,274
+qui, eux, ne bougent jamais.
+
+33
+00:01:57,174 --> 00:01:59,656
+Pour choisir où travailler,
+les lieux sont classés
+
+34
+00:01:59,726 --> 00:02:04,251
+selon le calme, le Wi-Fi,
+le prix et la distance.
+
+35
+00:02:04,321 --> 00:02:07,383
+Quand 80 % du budget de
+la semaine est dépensé,
+
+36
+00:02:07,453 --> 00:02:10,238
+les lieux gratuits remontent
+dans le classement.
+
+37
+00:02:10,308 --> 00:02:14,027
+Et pour rester concentré : 90
+minutes de travail au plus,
+
+38
+00:02:14,097 --> 00:02:16,187
+puis une vraie pause.
+
+39
+00:02:17,258 --> 00:02:20,122
+Tout est relié : une
+opportunité devient une tâche,
+
+40
+00:02:20,192 --> 00:02:21,648
+la tâche est planifiée,
+
+41
+00:02:21,718 --> 00:02:25,506
+et l'accueil vous dit quoi faire
+maintenant, avec un lieu adapté.
+
+42
+00:02:25,576 --> 00:02:28,927
+Le profil fixe vos heures
+d'étude et vos critères ;
+
+43
+00:02:28,997 --> 00:02:31,559
+le budget pèse sur le choix du lieu.
+
+44
+00:02:31,629 --> 00:02:34,467
+Et pour changer d'écran,
+l'application ouvre le suivant
+
+45
+00:02:34,537 --> 00:02:37,639
+en lui transmettant
+l'identifiant de la donnée.
+
+46
+00:02:39,331 --> 00:02:43,311
+UniMate propose, mais c'est
+toujours l'étudiant qui décide.
+
+47
+00:02:43,381 --> 00:02:47,556
+Savoir quoi faire, quand et
+où, dans une seule application.
